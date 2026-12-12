@@ -1,0 +1,117 @@
+name: Check submitted links
+
+# Checks only the links a pull request adds. The whole list is checked weekly by links.yml.
+#
+# pull_request_target gives the review job a token that can write to pull requests from forks.
+# It also runs without maintainer approval, so never check out or run code from the pull
+# request here: its commits are only fetched to read the README.md diff.
+#
+# Keep the two jobs separate: check handles the untrusted diff and links with a read-only
+# token, and only review can write to pull requests.
+#
+# Never put text the pull request controls (title, branch name, link report) into a run:
+# script with an expression; it could run as shell commands. Pass it through env instead.
+on:
+  pull_request_target:
+    paths:
+      - README.md
+
+permissions: {}
+
+concurrency:
+  group: submitted-links-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      exit_code: ${{ steps.result.outputs.exit_code }}
+      report: ${{ steps.result.outputs.report }}
+    steps:
+      - uses: actions/checkout@v7 # the base branch, not the pull request
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find added links
+        id: links
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --quiet origin "$HEAD_SHA"
+          python3 .github/scripts/added-links.py "$BASE_SHA" "$HEAD_SHA" > added-links.md
+          cat added-links.md
+          if [ -s added-links.md ]; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Check links
+        id: lychee
+        if: steps.links.outputs.found == 'true'
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --config lychee.toml --exclude-all-private added-links.md
+          fail: false # the review job reports the result and fails
+
+      - name: Save result
+        id: result
+        env:
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code || '0' }}
+        run: |
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          if [ "$EXIT_CODE" = 2 ]; then
+            delimiter=$(openssl rand -hex 16)
+            {
+              echo "report<<$delimiter"
+              grep -F '* [' lychee/out.md | head -c 20000
+              echo
+              echo "$delimiter"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+  review:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    env:
+      EXIT_CODE: ${{ needs.check.outputs.exit_code }}
+    steps:
+      # lychee exits with 2 for broken links; anything else but 0 is a problem with the check itself.
+      - name: Stop if the check itself broke
+        if: env.EXIT_CODE != '0' && env.EXIT_CODE != '2'
+        run: |
+          echo "::error::lychee exited with code $EXIT_CODE, so the links were not checked"
+          exit 1
+
+      - name: Dismiss earlier link reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews
+        run: |
+          ids=$(gh api --paginate "$REVIEWS" --jq '.[]
+            | select(.user.login == "github-actions[bot]" and .state == "CHANGES_REQUESTED")
+            | select(.body | contains("<!-- submitted-links -->")) | .id')
+          for id in $ids; do
+            gh api --silent -X PUT "$REVIEWS/$id/dismissals" -f message="The links were checked again."
+          done
+
+      - name: Request changes
+        if: env.EXIT_CODE == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPORT: ${{ needs.check.outputs.report }}
+        run: |
+          body="<!-- submitted-links -->
+          The link check could not open a link added in this pull request:
+
+          $REPORT
+
+          Please fix the link and push again; the check reruns on every push. If the link works for you, reply here and a maintainer will take a look."
+          gh api --silent -X POST "$REVIEWS" -f event=REQUEST_CHANGES -f commit_id="$HEAD_SHA" -f body="$body"
+          echo "::error::A link added in this pull request is broken"
+          exit 1
