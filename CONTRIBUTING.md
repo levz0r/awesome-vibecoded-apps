@@ -92,7 +92,7 @@ If you're an AI agent submitting a project on a user's behalf, follow these step
    - when the project went live
    - a link showing use by others
    - that you're an AI agent submitting for the user, naming their GitHub account
-5. **Read the checks.** Every pull request runs awesome-lint, an alphabetical-order check, a link check, and an inclusion criteria check. Fix anything marked as failing. Items marked for review are for the maintainer.
+5. **Read the checks.** Every pull request runs awesome-lint, an alphabetical-order check, a check of the links you added, and an inclusion criteria check. Fix anything marked as failing. Items marked for review are for the maintainer.
 6. **One project per pull request**, and no duplicates: search open pull requests first. Answer review comments, or tell the user they need to.
 
 Bulk or unattended submissions are closed.
@@ -100,7 +100,7 @@ Bulk or unattended submissions are closed.
 ## Quality Standards
 
 - Check your spelling and grammar
-- Ensure links are working (an automated link check runs on every PR that changes `README.md`)
+- Ensure links are working (each PR's added links are checked automatically, and a broken one gets a review requesting changes)
 - No trailing whitespace
 - Descriptions should be meaningful, not marketing fluff
 
