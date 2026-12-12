@@ -61,7 +61,6 @@ Every link is checked automatically each week, and broken entries are fixed or r
 - [braincell.lol](https://braincell.lol) - An AI with 1,000,000 braincells that only knows what strangers paid it to know.
 - [BuiltByVibe](https://builtbyvibe.dev) - A community directory for discovering and syndicating apps built with AI coding tools.
 - [CarbScan](https://carbscan.ai) - AI-powered carb counting app to help manage diabetes and blood glucose levels.
-- [CourtSync Calendar](https://www.courtsynccalendar.com) - Extract court dates and deadlines from PDF scheduling orders into calendar files.
 - [CrossCanon](https://www.crosscanon.com) - Semantic search across the full text of the Bible.
 - [Draw a Fish](https://drawafish.com) - Sketch a fish and watch it swim in a shared tank with everyone else's.
 - [DummyForms](https://dummyforms.com) - No-code form builder with drag-and-drop and AI form generation, won Lovable hackathon.
