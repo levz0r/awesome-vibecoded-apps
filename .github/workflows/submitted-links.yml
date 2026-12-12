@@ -5,6 +5,12 @@ name: Check submitted links
 # pull_request_target gives the review job a token that can write to pull requests from forks.
 # It also runs without maintainer approval, so never check out or run code from the pull
 # request here: its commits are only fetched to read the README.md diff.
+#
+# Keep the two jobs separate: check handles the untrusted diff and links with a read-only
+# token, and only review can write to pull requests.
+#
+# Never put text the pull request controls (title, branch name, link report) into a run:
+# script with an expression; it could run as shell commands. Pass it through env instead.
 on:
   pull_request_target:
     paths:
