@@ -49,8 +49,8 @@ Every link is checked automatically each week, and broken entries are fixed or r
 ### Cross-Platform
 
 - [Bitchat](https://github.com/permissionlesstech/bitchat) - Bluetooth mesh P2P messaging that works without internet, by Jack Dorsey.
-- [Klakk Test](https://github.com/levz0r/nope-does-not-exist) - Throwaway entry for testing the link check.
 - [Klakk](https://tryklakk.com/en/keyboard-sounds/) - Plays mechanical keyboard sounds as you type on Mac and Windows.
+- [Klakk Test](https://github.com/levz0r/nope-does-not-exist) - Throwaway entry for testing the link check.
 
 ## Web Apps
 
