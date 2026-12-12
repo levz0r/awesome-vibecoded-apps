@@ -70,6 +70,7 @@ Every link is checked automatically each week, and broken entries are fixed or r
 - [IntervalKit](https://projects.alesh.com/intervalkit/) - Learn scales, chords, and how they combine, for guitar and other instruments.
 - [isometric.nyc](https://isometric.nyc) - A giant isometric pixel-art map of New York City, built with coding agents and no hand-written code.
 - [Lash Tracker](https://lash-map-tracker.replit.app) - Track eyelash styles and application methods with photos.
+- [LobbyClip](https://www.lobbyclip.com/) - Turn two photos of people or pets into short AI duo videos.
 - [LunchBox Buddy](https://joyful-froyo-b4482b.netlify.app) - AI-powered school lunch suggestions from photos of your fridge.
 - [Mealmuse](https://mealmuse.ai) - AI meal planner that creates recipes from photos of your fridge or pantry.
 - [MenuGen](https://www.menugen.app) - Take a photo of a restaurant menu and get AI-generated images for every dish, built by Andrej Karpathy.
