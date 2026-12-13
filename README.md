@@ -66,6 +66,7 @@ Every link is checked automatically each week, and broken entries are fixed or r
 - [DummyForms](https://dummyforms.com) - No-code form builder with drag-and-drop and AI form generation, won Lovable hackathon.
 - [Flowbound](https://www.flowbound.app) - Psychology-based productivity app with exercises to overcome procrastination.
 - [Foundertrace](https://foundertrace.com) - Chains of YC startups founded by former employees of other YC startups.
+- [FreeAI Go](https://www.freeaigo.com/) - A bilingual directory for comparing free AI tools and their access limits.
 - [GeneGuessr](https://geneguessr.brinedew.bio) - A daily biology puzzle, made with Claude by a biologist.
 - [IntervalKit](https://projects.alesh.com/intervalkit/) - Learn scales, chords, and how they combine, for guitar and other instruments.
 - [isometric.nyc](https://isometric.nyc) - A giant isometric pixel-art map of New York City, built with coding agents and no hand-written code.
