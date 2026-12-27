@@ -83,6 +83,7 @@ Every link is checked automatically each week, and broken entries are fixed or r
 - [Paddles.ai](https://www.paddles.ai) - Track and analyze your pickleball matches with AI-powered insights.
 - [Plinq](https://plinq.com.br) - A women's safety platform providing instant access to public criminal records to help prevent violence.
 - [Refetch](https://refetch.io) - An open-source alternative to Hacker News for exploring tech discussions and news.
+- [RemadeByAI](https://remadebyai.com) - A directory of 600+ apps and games built with AI, each with how AI helped build it.
 - [Spikelog](https://spikelog.com) - Simple metrics charts for scripts, cron jobs, and MVPs, built in a day with Cursor.
 - [Standup Buddy](https://standup-buddy.lovable.app) - Randomize your team's standup order with a simple click.
 - [Stories of Life](https://stories-of-life.vercel.app) - Generate personalized bedtime stories based on your child's emotions.
