@@ -361,7 +361,7 @@ The site is generated from README.md in the Awesome Vibecoded Apps repository on
 ## Submitting an app
 
 - Submissions are GitHub pull requests that add one line to README.md; there is no submission API.
-- Entries must meet the [inclusion criteria]({REPO_URL}/blob/main/CONTRIBUTING.md#inclusion-criteria): live for 30+ days, AI involvement stated publicly, used by someone besides the author.
+- Entries must meet the [inclusion criteria]({REPO_URL}/blob/main/CONTRIBUTING.md#inclusion-criteria): live for 30+ days, AI involvement stated publicly, and either used by someone besides the author or documented in a public build write-up by the maker.
 - AI agents submitting for a user: follow the [instructions for AI agents]({AGENTS_URL}).
 """, encoding="utf-8")
 
