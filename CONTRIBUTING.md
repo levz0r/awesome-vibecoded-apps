@@ -14,7 +14,9 @@ Every entry must meet **all** of these. Pull requests that don't are closed, and
 2. **Works without special access.** The link loads and the main feature can be tried: no "coming soon" pages, waitlist-only access, or sign-up walls with nothing to try first. Paid apps are fine if the store listing or site shows what they do.
 3. **AI involvement is stated publicly.** A README, blog post, video, launch post, or store description says the project was built with AI tools and names them. Link it in your pull request; a claim made only in the pull request isn't enough.
 4. **Substantially built with AI.** Most of the code was produced through AI-assisted development, not just fixes, tests, or documentation.
-5. **Used by someone besides the author.** At least one of: a public repo with stars or forks from others, a store listing with ratings or reviews, a launch post with discussion (Hacker News, Reddit, Product Hunt, and so on), or coverage by someone else.
+5. **Used by others, or documented by the maker.** Either of these:
+   - **Use by someone besides the author:** a public repo with stars or forks from others, a store listing with ratings or reviews, a launch post with discussion (Hacker News, Reddit, Product Hunt, and so on), or coverage by someone else. Directory listings, badges, and automated citations don't count.
+   - **A public write-up by the maker of how it was built:** the AI tools used, what the AI did, and what the maker did themselves. It can be a README section, a page on the project's site, a blog post, or a video. A line saying "built with AI" isn't enough.
 6. **You built it or have permission to submit it.**
 
 Links are checked automatically every week. An entry whose link is broken is removed, and can be re-added once it works again.
@@ -72,7 +74,7 @@ Add Project Name
   - What AI tools you used (Claude, GPT, Cursor, etc.)
   - A link to where the AI involvement is stated publicly (criterion 3)
   - When the project went live (criterion 1)
-  - A link showing use by others (criterion 5)
+  - A link showing use by others, or to your write-up of how it was built (criterion 5)
   - Optionally: a sentence about your vibe coding experience
 
 ### Suggesting New Categories
@@ -90,7 +92,7 @@ If you're an AI agent submitting a project on a user's behalf, follow these step
    - the AI tools used
    - a link to where the AI involvement is stated publicly
    - when the project went live
-   - a link showing use by others
+   - a link showing use by others, or to the maker's write-up of how it was built
    - that you're an AI agent submitting for the user, naming their GitHub account
 5. **Read the checks.** Every pull request runs awesome-lint, an alphabetical-order check, a check of the links you added, and an inclusion criteria check. Fix anything marked as failing. Items marked for review are for the maintainer.
 6. **One project per pull request**, and no duplicates: search open pull requests first. Answer review comments, or tell the user they need to.

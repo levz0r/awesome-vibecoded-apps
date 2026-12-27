@@ -171,7 +171,7 @@ def check_ai_statement(url, pr_body):
                       "(a site rendered by JavaScript may hide it; check by hand)")
 
 
-# --- used by others -------------------------------------------------------------
+# --- used by others, or documented by the maker ----------------------------------
 
 def check_users(url):
     repo = github_repo(url)
@@ -183,7 +183,7 @@ def check_users(url):
         stars, forks = data.get("stargazers_count", 0), data.get("forks_count", 0)
         if stars or forks:
             return "PASS", f"{stars} stars, {forks} forks"
-        return "REVIEW", "no stars or forks yet; look for a launch post or other users"
+        return "REVIEW", "no stars or forks yet; look for a launch post, other users, or a build write-up by the maker"
     m = re.search(r"apps\.apple\.com/.*/id(\d+)", url)
     if m:
         try:
@@ -193,8 +193,10 @@ def check_users(url):
         if not result:
             return "FAIL", "not found on the App Store"
         ratings = result[0].get("userRatingCount", 0)
-        return ("PASS" if ratings else "REVIEW"), f"{ratings} App Store ratings"
-    return "REVIEW", "check for ratings, a launch discussion, or other users"
+        if ratings:
+            return "PASS", f"{ratings} App Store ratings"
+        return "REVIEW", "no App Store ratings yet; look for other users or a build write-up by the maker"
+    return "REVIEW", "check for ratings, a launch discussion, other users, or a build write-up by the maker"
 
 
 # --- driver ---------------------------------------------------------------------
@@ -229,7 +231,7 @@ def main():
         checks = {
             "Live for 30+ days": check_age(url, host),
             "AI involvement stated publicly": check_ai_statement(url, pr_body),
-            "Used by others": check_users(url),
+            "Used by others or documented": check_users(url),
         }
         for criterion, (status, detail) in checks.items():
             rows.append((entry["name"], criterion, status, detail))
