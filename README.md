@@ -48,6 +48,7 @@ Every link is checked automatically each week, and broken entries are fixed or r
 
 ### Cross-Platform
 
+- [Alook](https://alook.ai/multiplayer-ai) - Open-source (Apache-2.0) multiplayer AI team chat for macOS, Linux, Windows, web & mobile where teams and local coding agents (Claude Code, Codex, OpenCode) collaborate in shared channels.
 - [Bitchat](https://github.com/permissionlesstech/bitchat) - Bluetooth mesh P2P messaging that works without internet, by Jack Dorsey.
 - [Klakk](https://tryklakk.com/en/keyboard-sounds/) - Plays mechanical keyboard sounds as you type on Mac and Windows.
 
