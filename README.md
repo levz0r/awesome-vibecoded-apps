@@ -72,6 +72,7 @@ Every link is checked automatically each week, and broken entries are fixed or r
 - [isometric.nyc](https://isometric.nyc) - A giant isometric pixel-art map of New York City, built with coding agents and no hand-written code.
 - [Lash Tracker](https://lash-map-tracker.replit.app) - Track eyelash styles and application methods with photos.
 - [LunchBox Buddy](https://joyful-froyo-b4482b.netlify.app) - AI-powered school lunch suggestions from photos of your fridge.
+- [Map of Dishes](https://mapofdishes.com/) - Explore regional dishes on a map and read their names in the local script.
 - [Mealmuse](https://mealmuse.ai) - AI meal planner that creates recipes from photos of your fridge or pantry.
 - [MenuGen](https://www.menugen.app) - Take a photo of a restaurant menu and get AI-generated images for every dish, built by Andrej Karpathy.
 - [Mixcard](https://mixcard.me) - Turn Spotify playlists into printable vintage-style postcards with QR codes.
