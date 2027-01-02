@@ -51,6 +51,7 @@ Every link is checked automatically each week, and broken entries are fixed or r
 - [Alook](https://github.com/alookai/alook) - Team chat where people and local coding agents share channels, built with Claude Code.
 - [Bitchat](https://github.com/permissionlesstech/bitchat) - Bluetooth mesh P2P messaging that works without internet, by Jack Dorsey.
 - [Klakk](https://tryklakk.com/en/keyboard-sounds/) - Plays mechanical keyboard sounds as you type on Mac and Windows.
+- [Mantl](https://mymantl.app) - Film podcast app for iOS and Android that finds every episode about a film.
 
 ## Web Apps
 
